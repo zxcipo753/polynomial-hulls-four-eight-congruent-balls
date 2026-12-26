@@ -1,0 +1,1652 @@
+\documentclass[11pt,twoside,letterpaper]{article}
+\usepackage[width=408pt,height=620pt,top=82pt,headheight=15pt,headsep=18pt,
+            hcentering]{geometry}
+\usepackage{amsmath,amssymb,amsthm,lmodern,microtype}
+\usepackage{booktabs,needspace,fancyhdr,tikz}
+\usepackage[font=small,labelfont=sc,labelsep=period]{caption}
+\usepackage[hidelinks,bookmarksnumbered]{hyperref}
+\hypersetup{pdftitle={Polynomial hulls of four and eight congruent balls},
+ pdfauthor={Peiwei Wu and Qian Peng},
+ pdfsubject={Polynomial convexity of disjoint Euclidean balls},
+ pdfkeywords={polynomial hull, polynomial convexity, congruent balls, analytic discs}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE,RO]{\small\thepage}
+\fancyhead[CE]{\small\scshape Peiwei Wu and Qian Peng}
+\fancyhead[CO]{\small\scshape Polynomial hulls of congruent balls}
+\renewcommand{\headrulewidth}{0pt}
+\makeatletter
+\renewcommand{\section}{\@startsection{section}{1}{0pt}%
+ {-3.1ex plus -.8ex minus -.2ex}{1.45ex plus .2ex}%
+ {\normalfont\large\centering\scshape}}
+\renewcommand{\@seccntformat}[1]{\csname the#1\endcsname.\enspace}
+\makeatother
+\newcommand{\heading}[1]{\par\Needspace{4\baselineskip}\medskip
+ \noindent\textbf{#1.}\enspace\ignorespaces}
+\newcommand{\division}[2]{\par\Needspace{11\baselineskip}\bigskip
+ \pdfbookmark[0]{Part #1. #2}{part#1}%
+ \begin{center}\Large\scshape Part #1.\enspace #2\end{center}\nobreak}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.1em}
+\linespread{1.035}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\newtheorem{mainthm}{Theorem}
+\renewcommand{\themainthm}{\Alph{mainthm}}
+\newtheorem{corollary}[mainthm]{Corollary}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\theoremstyle{definition}
+\newtheorem{example}[lemma]{Example}
+\newtheorem{test}[lemma]{Finite test}
+\numberwithin{equation}{section}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ball}{\overline B}
+\newcommand{\Ne}{N_{\mathrm{eq}}}
+\newcommand{\E}{\mathcal E}
+\newcommand{\wt}{\widetilde}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\rip}[2]{\langle #1,#2\rangle_{\R}}
+\newcommand{\doi}[2]{\href{https://doi.org/#1}{#2}}
+\DeclareMathOperator{\arccot}{arccot}
+\DeclareMathOperator{\arctanh}{arctanh}
+\DeclareMathOperator{\dist}{dist}
+\title{\vspace{-2.25em}\LARGE Polynomial hulls of four and eight congruent balls}
+\author{Peiwei Wu and Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.}}
+\date{December 27, 2026}
+
+\begin{document}
+\maketitle
+\vspace{-1.25em}
+\begin{abstract}
+In every \(\C^n\), four pairwise disjoint congruent closed Euclidean
+balls have polynomially convex union. This holds also for four
+pairwise disjoint closed balls of radii \(r_i\) whose centers satisfy
+\(|c_i-c_j|^2\ge 2(r_i^2+r_j^2)\) for each pair.
+In \(\C^2\) we exhibit eight disjoint closed balls of squared
+radius \(9999/20000\) centered on the unit sphere. The polynomial
+hull of their union contains the closed ball of radius \(31/50\)
+about zero.
+Thus the least number for a nontrivial hull in the congruent case
+lies between five and eight in every dimension at least two.
+For four balls we use a loop of polynomials whose winding number
+varies between components. For eight balls we localize polynomial
+maxima by analytic discs and certify the boundary inclusions by
+finite arithmetic.
+\end{abstract}
+
+\section{How many balls?}\label{sec:intro}
+For a compact set \(K\subset\C^n\), write
+\[
+ \widehat K=\{z\in\C^n: |P(z)|\le\max_K |P|\ \text{for every }P\in
+ \C[z_1,\ldots,z_n]\}.
+\]
+Polynomial convexity means \(\widehat K=K\). Write \(B(c,r)\)
+and \(\ball(c,r)\) for the open and closed Euclidean balls.
+Disjoint closed balls satisfy \(|c_i-c_j|>r_i+r_j\).
+
+Kallin \cite{K} proved polynomial convexity for three pairwise disjoint
+closed balls of arbitrary radii. For four, the difficulty already arises
+when the centers span only three real dimensions. After moving one center
+to zero we would like to make the remaining vectors real by individual
+changes of phase in a common unitary frame. This always works for two
+vectors. Three vectors can have a nonreal cyclic product of inner
+products, which no such changes of phase can alter.
+
+\begin{mainthm}\label{thm:four}
+For every \(n\ge1\), the union of four pairwise disjoint congruent
+closed Euclidean balls in \(\C^n\) is polynomially convex.
+More generally, the conclusion holds for four pairwise disjoint
+closed balls \(\ball(c_i,r_i)\) satisfying
+\begin{equation}\label{eq:weighted}
+ |c_i-c_j|^2\ge 2(r_i^2+r_j^2)\qquad(i\ne j).
+\end{equation}
+\end{mainthm}
+
+The right side of \eqref{eq:weighted} differs from the squared
+contact distance by \((r_i-r_j)^2\). In particular, equality in
+\eqref{eq:weighted} is compatible with disjointness for unequal radii.
+
+\begin{mainthm}\label{thm:eight}
+Put \(\xi=e^{2\pi i/3}\) and \(r_*^2=9999/20000\), with \(r_*>0\).
+In \(\C^2\) take the eight centers
+\[
+ \pm(1,0),\qquad \pm\bigl(i/\sqrt3,\sqrt{2/3}\,\xi^j\bigr)
+ \quad (j=0,1,2).
+\]
+In \(\C^n=\C^2\times\C^{n-2}\), \(n\ge2\), append zeros to the centers.
+For \(r_*\le\rho<1/\sqrt2\) the closed balls of radius \(\rho\) about
+them are pairwise disjoint. Their union \(K_\rho\) satisfies
+\begin{equation}\label{eq:tube}
+ \{(z,w): |z|\le31/50,\ |w|^2\le\rho^2-r_*^2\}
+ \subseteq\widehat{K_\rho}.
+\end{equation}
+\end{mainthm}
+
+For instance, take \(\rho=7071/10000\). In \(\C^2\) this gives
+\[
+ \ball(0,31/50)\subseteq\widehat{K_\rho},\qquad
+ B(0,2929/10000)\subseteq\widehat{K_\rho}\setminus K_\rho.
+\]
+The smaller ball must be open at this radius since its boundary
+meets \(K_\rho\) at \((2929/10000,0)\). In higher dimensions the product
+in \eqref{eq:tube} has transverse radius \(\sqrt{4041}/10000\).
+In particular the hull gains interior in the ambient space.
+
+Let \(\Ne(n)\) denote the least size of a family of pairwise disjoint
+congruent closed balls of positive radius in \(\C^n\) whose union has
+nontrivial polynomial hull. Write \(N(n)\) for the corresponding
+minimum with unrestricted positive radii. Take an empty minimum to
+be \(+\infty\).
+
+\begin{corollary}\label{cor:range}
+For \(n\ge2\),
+\[
+ 5\le\Ne(n)\le8,\qquad 4\le N(n)\le\Ne(n).
+\]
+\end{corollary}
+\begin{proof}
+The lower bounds follow from Kallin's theorem, the two-ball
+separation argument below and Theorem~\ref{thm:four}. For the upper
+bound use the origin in Theorem~\ref{thm:eight}.
+\end{proof}
+
+In dimension one both minima are infinite by connectedness of the
+complement. These arguments do not decide whether five, six or seven
+congruent balls suffice in dimension two, or whether the distance
+condition in Theorem~\ref{thm:four} can be dropped for unequal radii.
+
+\heading{The finite-family problem}
+Vitushkin \cite[p.~213]{V} attributes to Bishop the conjecture that
+every finite disjoint family of closed balls has polynomially convex
+union. Wu and Peng disproved this for every \(n\ge2\) in
+\cite[Theorem~1]{WP}. Theorems~9 and~10 of that paper already
+give unit balls, with arbitrarily large prescribed minimum center
+separation and with the number of balls allowed to vary.
+
+The large separation itself prevents one from obtaining
+Theorem~\ref{thm:eight} by taking eight balls from those explicit lists.
+Indeed, for \(m\ge2\) unit balls with all center distances greater
+than \(2(m-1)\), project along a farthest pair. Some consecutive gap
+of the projected centers exceeds two. The real projection is the real
+part of a norm-one complex linear functional, so the two groups can
+be separated by polynomial approximation in one variable. Repetition
+gives polynomial convexity. The lists in \cite[Theorem~10]{WP} have
+all distances greater than \(128\). Here we use a regular real
+cross-polytope with neighboring balls very close to contact.
+
+\heading{Related results}
+The real-center theorem of Khudaiberganov, recalled in
+\cite[Result~1.2]{G}, allows arbitrarily many centers in a common
+Lagrangian plane. Gorai's more general assertion for a union of
+rotations of that plane would imply a positive answer for four balls
+even with unequal radii. Section~\ref{sec:cone} gives this implication
+and explains a difficulty with the normalization in the 2019 preprint.
+Our proof is independent of that assertion. The examples with other
+convex bodies discussed in \cite{BF} distinguish the Euclidean ball
+from polydiscs and other shapes. Nemirovski's theorem \cite{N} gives
+rational convexity for any finite disjoint family of closed balls.
+The distinction between the two hulls matters in Theorem~\ref{thm:eight}.
+
+\heading{Two ways to test a hull}
+In Part~I we let the separating half-plane rotate independently on
+each ball. A loop of polynomials then separates groups of balls by
+winding number. A second-moment argument reduces the construction
+to four labels, independently of dimension. Strict inequalities in
+\eqref{eq:weighted} allow polynomials of degree at most two.
+At equality, a limiting obstruction would have to live on the
+boundary spheres. Removing one label at a time brings Kallin's
+three-ball theorem back into the proof and rules out that obstruction.
+
+Part~II asks where a strictly plurisubharmonic perturbation of the
+squared modulus of a polynomial
+can attain its maximum. We add the target ball to a compact set and
+exclude every possible maximum there outside the eight balls.
+The coverage argument uses the integer arrays in \texttt{verify.py}.
+Sections~\ref{sec:boundary} and~\ref{sec:arithmetic} explain how finitely
+many inequalities control the full families of discs.
+
+\division{I}{Four balls}
+\section{Separating components}\label{sec:sep}
+
+Write \(P(K)\) for the uniform closure on \(K\) of the holomorphic
+polynomials. Every element extends canonically to \(\widehat K\), since
+the polynomial norm is the same on both sets. We use the Oka--Weil
+theorem and elementary planar approximation in their usual forms
+\cite{S}.
+
+\begin{lemma}\label{lem:ind}
+Let \(K\) be the union of finitely many disjoint compact sets \(K_j\).
+If their indicators belong to \(P(K)\), then
+\(\widehat K=\bigcup_j\widehat{K_j}\). If \(K\) is polynomially convex,
+all these indicators belong to \(P(K)\).
+\end{lemma}
+\begin{proof}
+The extensions of the indicators are idempotents summing to one.
+At a hull point \(z\) exactly one, say the \(j\)-th, takes the value
+one. Multiplying it by a polynomial \(P\) gives
+\(|P(z)|\le\max_{K_j}|P|\). The reverse inclusion is immediate.
+For the converse, extend the indicators as constants on disjoint open
+neighborhoods and apply Oka--Weil.
+\end{proof}
+
+In particular we can replace each ball in a polynomially convex
+disjoint union by a smaller closed ball contained in it, even with
+a different center. Restrict the indicators and use polynomial
+convexity of the individual balls. The same reasoning works on a
+complex affine section, since polynomial restriction is holomorphic.
+
+\heading{Up to three balls}
+Two disjoint balls are separated by the real part of a complex affine
+functional. Approximation on two disjoint rectangles containing the
+respective images gives their indicators. We recall the argument for
+three balls \cite{K} to pinpoint where the fourth center intervenes.
+Make a largest ball the closed unit ball at zero. Rephase the other
+two center vectors so their Hermitian product is real. Gram--Schmidt
+then puts the rephased vectors in \(\R^n\) by a common unitary map.
+
+The polynomial \(P(z)=\sum z_j^2\) has modulus at most one on the
+unit ball. For either remaining ball write its center as \(e^{i\theta}a\),
+\(a\in\R^n\), its radius as \(r\le1\), and \(e^{-i\theta}z=x+iy\).
+Since \(|a|>1+r\ge2r\), we have \(|x|\ge|a|-r>|a|/2\). Hence
+\[
+ \Re(e^{-2i\theta}P(z))\ge
+ 2|x|^2-2|a||x|+|a|^2-r^2\ge (|a|-r)^2>1.
+\]
+There is a ray from zero with nonpositive projection on both exterior
+half-plane normals. Thus the closed unit disc can be joined to infinity
+in the complement of the two exterior images. Their planar polynomial
+hull, obtained by filling the bounded complementary components, misses
+the disc. These two disjoint compacta with connected complements have
+union with connected complement by the planar separation theorem.
+Runge approximation gives the indicator for the split. Apply
+Lemma~\ref{lem:ind} and the two-ball case.
+
+\section{A cone of Lagrangian planes}\label{sec:cone}
+Use the Hermitian product conjugate-linear in its first variable and
+put \(\omega(u,v)=\Im\ip{u}{v}\). A Lagrangian plane is a real
+\(n\)-plane on which \(\omega\) vanishes. Theorem~1.4 of Gorai's 2019
+preprint \cite{G} asserts polynomial convexity for disjoint closed balls
+with centers in
+\[
+ \mathcal C(V)=\bigcup_{0\le\theta\le\pi/2} e^{i\theta}V
+\]
+for a fixed Lagrangian plane \(V\). The position of the vertex of
+this cone is essential to the proposed reduction.
+
+\heading{What the assertion would imply}
+Translate one of four arbitrary centers to zero. Their real span \(E\)
+has dimension at most three. The rank of \(\omega|_E\) is zero or two.
+In the second case the radical together with one more direction is
+isotropic of codimension one in \(E\). In the first case take all
+of \(E\). Extend the isotropic space to a Lagrangian plane \(V\) by
+completing a real orthonormal basis to a unitary basis. In
+\(V\oplus iV\) the imaginary projections of the centers now span at
+most a line. Write \(c_j=x_j+i t_j e\), where \(x_j,e\in V\),
+\(|e|=1\) and \(t_j\in\R\). For \(T>0\) put
+\[
+ d_j=e^{it_j/T}(Te+x_j),\qquad d_j-Te=c_j+O(T^{-1}).
+\]
+For large \(T\) the phases fit in an interval of length \(\pi/2\).
+A common rotation puts all \(d_j\) in \(\mathcal C(V)\).
+Increase the original radii slightly, retaining strict disjointness.
+For sufficiently large \(T\) the enlarged balls centered at \(d_j-Te\)
+remain disjoint and contain the respective original balls. Applying
+the cone assertion before translating back, then restricting the
+indicators, would prove polynomial convexity for the four original
+balls. This argument permits unequal radii.
+
+\heading{The recentering step}
+On page~5 of the preprint, the proof first assumes a largest ball is
+the unit ball at zero with the other centers still in the cone. A
+similar recentering occurs in the induction. For three vectors
+\(u,v,w\) individually obtained by rephasing vectors in one Lagrangian
+plane, the quantity
+\[
+ \ip{u}{v}\ip{v}{w}\ip{w}{u}
+\]
+is real, by cancellation of phases. Its reality is invariant under a
+unitary map and common nonzero complex scaling. Consider the centers
+\[
+ (1,0),\quad (0,1),\quad (2i,0),\quad (0,3i)
+\]
+with radii \(1/4\). They belong to \(\mathcal C(\R^2)\) and the balls
+are disjoint. Subtract each center in turn from the other three,
+keeping those three in the displayed order. The respective products are
+\[
+ 5-15i,\qquad 10+20i,\qquad 80+60i,\qquad 810-180i.
+\]
+Every choice of base ball fails the necessary condition, even allowing
+a new unitary frame. In the fixed frame even the difference
+\((-1,3i)\) cannot be made real by a single scalar phase.
+This example concerns only the normalization in the indicated preprint.
+It leaves the truth of the cone assertion undecided.
+
+\section{A loop of polynomials}\label{sec:loop}
+
+Fix four pairwise disjoint balls \(K_j=\ball(c_j,r_j)\) and put
+\(K=\bigcup_j K_j\). Call \(\theta\in\R^4\) admissible if there is
+a holomorphic polynomial \(P\) with
+\begin{equation}\label{eq:phase}
+ \Re(e^{2i\theta_j}P)>0\quad\text{on }K_j,\qquad 1\le j\le4.
+\end{equation}
+A constant works if the four doubled phases \(e^{2i\theta_j}\) lie
+in an open semicircle.
+
+The point of a loop is that the two groups need only become
+distinguishable after a full turn. No prescribed split has to work
+throughout the path.
+
+\begin{lemma}\label{lem:loop}
+Suppose a continuous admissible path has endpoints in \(\pi\Z^4\)
+and its four coordinate increments are not all equal. Then \(K\)
+is polynomially convex.
+\end{lemma}
+\begin{proof}
+Strict positivity persists on a neighborhood of each parameter.
+Use \(P=1\) near both endpoints. A partition of unity subordinate
+to a finite cover of the interval, using only these constant choices
+at the ends, gives a continuous family \(P_t\) satisfying
+\eqref{eq:phase} with \(P_0=P_1=1\). Here we used convexity in the
+coefficients. If quadratics suffice pointwise, the entire loop has
+degree at most two.
+
+Each \(P_t\) is nonzero on \(K\). To pass to the hull, consider the
+set of \(t\) with \(1/P_t\in P(K)\). It contains zero and is closed
+by uniform convergence of reciprocals. If it contains \(s\), then
+\(1+(P_t-P_s)/P_s\) is invertible in \(P(K)\) for nearby \(t\)
+by the Neumann series. Thus the set is open as well. The reciprocal
+identities extend to \(\widehat K\), so \(P_t\) never vanishes there.
+
+For \(z\in\widehat K\) the winding number of \(t\mapsto P_t(z)\)
+about zero is locally constant in \(z\). On \(K_j\) it equals
+\(-(\theta_j(1)-\theta_j(0))/\pi\), since the rotated loop stays
+in the open right half-plane. Separate one value attained on \(K\)
+from the others. This cuts the hull into two disjoint compact sets
+with indicators approximable on \(\widehat K\) by Oka--Weil.
+Restrict them to \(K\). Each group has at most three balls, so
+Lemma~\ref{lem:ind} and Section~\ref{sec:sep} give the conclusion.
+\end{proof}
+
+\section{The obstruction from second moments}\label{sec:moments}
+
+The coefficients in \eqref{eq:phase} live in a space whose dimension
+grows with \(n\). Instead of solving for them we study failure of
+strict separation. A vanishing second moment gives an isotropic
+space. Compressing a projection onto the four labels leaves just
+one free real parameter.
+
+Set
+\[
+ h_{ij}=|c_i-c_j|^2-2(r_i^2+r_j^2),\quad
+ \Omega_{ijk}=\omega(c_j-c_i,c_k-c_i),\quad
+ d_{ij}=\theta_i-\theta_j .
+\]
+Call a probability vector \(p=(p_1,\ldots,p_4)\) balanced if
+\(\sum_i p_i e^{2i\theta_i}=0\). For \(i<j\), order the complementary
+indices \(k,l\) so that \((i,j,k,l)\) is even. For \(-1\le\kappa\le1\)
+define a skew matrix by
+\begin{equation}\label{eq:S}
+ S_{ij}=2\sqrt{p_i p_j}\sin d_{ij}
+          +2\kappa\sqrt{p_kp_l}\sin d_{kl}.
+\end{equation}
+Define the real quantity
+\begin{equation}\label{eq:E}
+ \E=\sum_{i<j} S_{ij}\sqrt{p_i p_j}
+ \left(\tfrac12 h_{ij}\sin d_{ij}
+        +\omega(c_i,c_j)\cos d_{ij}\right).
+\end{equation}
+
+\begin{proposition}\label{prop:test}
+For fixed pairwise disjoint balls there is an \(\eta>0\) with the
+following property. If \(\E\ge-\eta\) for every balanced probability
+vector and every \(\kappa\in[-1,1]\), then \(\theta\) is admissible.
+If \(\E>0\) for all these choices, a polynomial of degree at most
+two suffices.
+\end{proposition}
+\begin{proof}
+Suppose \eqref{eq:phase} fails for all polynomials of degree at most
+\(2m\), where \(m\ge1\). Take the joint evaluation vector of all
+monomials of degree at most \(2m\) at \(Z\in K_j\), multiply it by
+\(e^{2i\theta_j}\), and regard it as a real vector by taking real and
+imaginary parts. The compact convex hull of these vectors contains
+zero, since a strict separating functional would give
+\eqref{eq:phase}. Thus there is a finitely supported probability
+law on pairs \((I,Z)\), \(Z\in K_I\), such that
+\[
+ \mathbb E\,[e^{2i\theta_I}P(Z)]=0\qquad(\deg P\le2m).
+\]
+Taking the constant monomial shows that \(p_i=\Pr(I=i)\) are balanced.
+
+Index a coordinate space by the atoms of the law. Let \(u\) have
+entries \(\sqrt{\Pr(\text{atom})}\,e^{i\theta_I}\). Let \(V\) be the span of the vectors
+\(uP(Z)\) for \(\deg P\le m\), with entrywise multiplication.
+All complex bilinear dot products between these vectors vanish by
+the moment identities. Thus \(V\) is Hermitian orthogonal to
+\(\overline V\). Append zero coordinates, giving each absent label a
+dummy coordinate and making the dimension even. Enlarge \(V\) to
+the range of an orthogonal projection \(\Pi\) with
+\(\Pi+\overline\Pi=I_{\rm op}\), the identity. Indeed,
+\((V\oplus\overline V)^\perp\) is conjugation invariant of even
+dimension. Pair a real orthonormal basis of it and adjoin the line
+spanned by \(e+if\) for each pair \(e,f\).
+
+Let \(B\) be the real isometry whose \(i\)-th column on label \(i\)
+has entries \(\sqrt{\Pr(\text{atom})/p_i}\) and is zero elsewhere.
+Use the dummy unit vector when \(p_i=0\). Set \(M=B^*\Pi B\) and
+\((u_0)_i=\sqrt{p_i}e^{i\theta_i}\). Since \(Bu_0=u\),
+\[
+ 0\le M\le I_4,\qquad M+\overline M=I_4,\qquad Mu_0=u_0.
+\]
+Hence \(M=(I_4+iS)/2\) with \(S\) a real skew contraction. Write
+\(u_0=a+ib\). Balance gives \(a\perp b\) and
+\(|a|=|b|=1/\sqrt2\), while \(Sa=b\), \(Sb=-a\).
+On their plane the map is \(S_0=2(ba^t-ab^t)\). The orthogonal
+complement is invariant and two-dimensional. The skew matrix with
+\(ij\)-entry \((S_0)_{kl}\) for the complementary order above kills
+\(a,b\) by cancellation and has squared Frobenius norm two.
+It generates the skew maps on that complement and has operator norm
+one. This gives exactly \eqref{eq:S}, and conversely every matrix
+in \eqref{eq:S} for balanced \(p\) is a contraction fixing this action
+on the first plane.
+
+For each coordinate \(\nu\) put
+\(R_\nu=u((c_I)_\nu-Z_\nu)\). Since \(uZ_\nu\) is in the range of
+\(\Pi\), Pythagoras gives
+\begin{equation}\label{eq:cost}
+ \sum_\nu\|(I_{\rm op}-\Pi)(u(c_I)_\nu)\|^2
+ =\mathbb E\,|c_I-Z|^2-\sum_\nu\|\Pi R_\nu\|^2 .
+\end{equation}
+With \(D=\operatorname{diag}(u_0)\) and \(H=D^*(I_4-M)D\), the left
+side equals \(\sum_{i,j}H_{ij}\ip{c_i}{c_j}\). We have
+\(H\mathbf1=0\), \(\operatorname{tr}H=1/2\) and
+\[
+ H_{ij}=-\tfrac12 S_{ij}\sqrt{p_i p_j}
+           (\sin d_{ij}+i\cos d_{ij})\qquad(i<j).
+\]
+Combining conjugate entries and using the row sums gives
+\[
+ -\sum_{i<j}\Re H_{ij}|c_i-c_j|^2
+ -2\sum_{i<j}\Im H_{ij}\omega(c_i,c_j).
+\]
+Here \(H_{ii}=p_i/2\), so the contribution of the radii is exactly
+\[
+ -\sum_{i<j}2\Re H_{ij}(r_i^2+r_j^2)
+ =2\sum_i H_{ii}r_i^2=\mathbb E\,r_I^2 .
+\]
+This explains the threshold in \eqref{eq:weighted}. Subtraction
+in \eqref{eq:cost} gives the identity
+\begin{equation}\label{eq:deficit}
+ -\E=\mathbb E\,(r_I^2-|c_I-Z|^2)+\sum_\nu\|\Pi R_\nu\|^2 .
+\end{equation}
+Both terms are nonnegative. Taking \(m=1\) proves the strict test.
+
+\smallskip
+\noindent\emph{The limiting case.}
+If no uniform \(\eta\) exists, for each \(m\) choose a nonadmissible
+\(\theta\) for which \(\E\ge-1/m\) for all balanced \(p\) and all
+\(\kappa\). Use the law just constructed at degree \(2m\).
+Pass to a subsequence along which these laws converge weakly on the
+compact labeled union to a probability \(\mu\), and the four phases
+\(e^{2i\theta_i}\) converge to \(\chi_i\). The first term of
+\eqref{eq:deficit} puts \(\mu\) on the boundary spheres. The second
+gives, for every polynomial \(P\),
+\begin{equation}\label{eq:limits}
+ \int\chi_I P(Z)\,d\mu=0,\qquad
+ \int\overline{(Z_\nu-(c_I)_\nu)}P(Z)\,d\mu=0 .
+\end{equation}
+Indeed, for \(m\ge\deg P\) the absolute value of the second integral
+before passage to the limit is
+\(|\ip{\Pi R_\nu}{uP(Z)}|\le\|P\|_K/\sqrt m\).
+
+Fix a label \(j\). The function
+\[
+ F_j(I,Z)=\ip{Z-c_I}{Z-c_j}-r_j^2\chi_I/\chi_j
+\]
+vanishes on the \(j\)-th sphere and satisfies
+\(\int F_jP\,d\mu=0\) by \eqref{eq:limits}. On the \(i\)-th sphere
+it equals
+\[
+ r_i^2+\ip{Z-c_i}{c_i-c_j}-r_j^2\chi_i/\chi_j .
+\]
+Its conjugate there is therefore the restriction of an affine
+holomorphic polynomial. The three balls other than \(K_j\)
+have polynomially convex union by Section~\ref{sec:sep}.
+Oka--Weil on that union approximates these three affine functions
+simultaneously. Using the approximants for \(P\), we obtain
+\(\int|F_j|^2\,d\mu=0\). No bound on the omitted ball is needed.
+
+Let \(E\) be the complex span of all center differences.
+The four identities \(F_j=0\) imply that on each label of positive
+mass the orthogonal projection of \(Z\) onto \(E\) is almost surely
+constant. Projection preserves the center distances, so the projected
+balls are disjoint and these points are distinct. Polynomial
+interpolation on the projected points, followed by composition with
+the complex linear projection, isolates each label. This contradicts
+the first identity in \eqref{eq:limits}.
+\end{proof}
+
+\heading{Reducing the six distance inequalities}
+Write \(\E(h)\) for \eqref{eq:E} with the array of squared
+distance differences \(h=(h_{ij})\). We can change that array without
+changing the centers or their symplectic products. For every balanced
+\(p\) and every allowed \(\kappa\), the matrix \(M=(I_4+iS)/2\)
+above satisfies \(0\le M\le I_4\) and \(Mu_0=u_0\). Thus the same
+\(H\) has zero row sums and \(0\le H\le\operatorname{diag}(p)\).
+In particular \(\E(h)\) is translation invariant.
+
+The coefficient of \(h_{ij}\) is \(-\Re H_{ij}\). Individual
+coefficients can have either sign, but their sum over like signs
+in any coloring \(\epsilon\in\{1,-1\}^4\) satisfies
+\begin{equation}\label{eq:signs}
+ \sum_{i<j:\,\epsilon_i=\epsilon_j}(-\Re H_{ij})
+ =\tfrac14(1-\epsilon^t H\epsilon)\ge0 .
+\end{equation}
+Indeed the full sum is \(\operatorname{tr}H/2=1/4\) and the sum over
+unlike signs is \(\epsilon^t H\epsilon/4\).
+
+Assume \eqref{eq:weighted} and put \(\delta=\min h_{ij}\) over
+pairs. Subtract \(\delta\) from all six entries, decreasing
+\(\E\) by \(\delta/4\). Join labels whose current entry is zero.
+While this graph is bipartite, color it by opposite signs on
+each edge and subtract the least like-sign entry from every like-sign
+entry. There is such a pair, and the amount subtracted is positive.
+By \eqref{eq:signs}, \(\E\) never increases. Each step adds an edge
+and loses none. An odd cycle on four labels must be a triangle.
+Relabel so that \(h_{12}=h_{23}=h_{31}=0\) in the reduced array.
+
+Increase the other entries by at most \(\varepsilon>0\) to make
+them positive and pairwise distinct. As \(|S_{ij}|\le1\), the
+change in \(\E\) is at most \(3\varepsilon/2\). Thus if the modified
+expression is nonnegative, the original one is at least
+\(\delta/4-3\varepsilon/2\). Choose \(3\varepsilon/2<\delta/4\)
+if \(\delta>0\), and \(3\varepsilon/2<\eta\) otherwise.
+Proposition~\ref{prop:test} now applies in either case. Below we
+use \(h\) and \(\E\) for the modified quantities.
+
+When \(\Omega_{123}=0\), set \(c_1=0\) by translation. Choose
+\(\theta=(0,0,0,\pi/2)\). Then \(\E=\sum_{i=1}^3p_i p_4h_{i4}\ge0\).
+Vary the last angle from zero to \(\pi\). Except at the midpoint
+the doubled phases lie in an open semicircle, so
+Lemma~\ref{lem:loop} applies.
+
+In all other cases arrange \(w=\Omega_{123}>0\) by conjugating the
+configuration if necessary. Conjugation preserves polynomial convexity
+by conjugating the coefficients of test polynomials. Put
+\begin{equation}\label{eq:lambda}
+ x_i=\frac{h_{i4}}{2w},\qquad
+ (\lambda_1,\lambda_2,\lambda_3)
+   =w^{-1}(\Omega_{234},\Omega_{314},\Omega_{124}).
+\end{equation}
+Expansion gives \(\sum\lambda_i=1\). After each permutation of the
+zero triangle restore \(w>0\) by conjugation if needed. The \(x_i\) and
+\(\lambda_i\) then follow their vertices. An odd permutation of the
+four labels reverses the complementary sign in \eqref{eq:S}, harmless
+since we test both signs of \(\kappa\).
+
+\heading{Boundary phases}
+We will repeatedly end a path on a closed semicircle with at least
+one doubled phase strictly inside the arc. Balance forces all mass
+onto the two opposite endpoints, by projecting onto the inward
+normal. At most three labels carry mass, so the complementary term
+in \eqref{eq:E} vanishes. The direct symplectic terms vanish since
+\(\sin d_{ij}\cos d_{ij}=0\) on the support. The remaining distance
+terms are nonnegative. This also proves admissibility at these ends.
+
+\section{Paths with two equal angles}\label{sec:group}
+
+Use an ordering \((A,B,C,D)\) of the labels and take
+\[
+ \theta_A=0,\quad \theta_B=\pi/2+\alpha,\quad
+ \theta_C=\theta_D=\pi/2-\beta,\qquad
+ \alpha,\beta>0,\quad \phi=\alpha+\beta<\pi/2.
+\]
+There are three distinct doubled phases. Balance determines the
+total mass assigned to each, leaving free only the split between
+\(C\) and \(D\). To express the split by a quadratic form, introduce
+\[
+ T=\sqrt{\tan\beta\tan\phi},\qquad
+ z=\sqrt{\tan\beta/\tan\phi},\qquad
+ \gamma=\frac{z^2(1+T^2)}{1-z^2}.
+\]
+Conversely, for \(T>0\), \(0<z<1\), take
+\(\beta=\arctan(Tz)\), \(\phi=\arctan(T/z)\).
+
+\begin{lemma}\label{lem:group}
+It suffices for \(\E\ge0\) that the symmetric matrix \(F\) on
+\(C,D\) with the following entries be positive semidefinite.
+\begin{equation}\label{eq:group}
+ \begin{aligned}
+ F_{jj}&=h_{Aj}+T^2h_{Bj}+\gamma h_{AB}+2Tz\,\Omega_{ABj},
+             &&j=C,D,\\
+ F_{CD}&=\tfrac T2(h_{AC}-h_{AD}-h_{BC}+h_{BD})
+         -z(\Omega_{BCD}+T^2\Omega_{ACD}).
+ \end{aligned}
+\end{equation}
+\end{lemma}
+\begin{proof}
+Put \(u=\tan\alpha\), \(v=\tan\beta\). Use unnormalized cosine-sine
+vectors \(v_i=(1,0),(-u,1),(v,1),(v,1)\) in that order and weights
+\(m_i=p_i/|v_i|^2\). Balance and normalization say that
+\(\sum m_i v_i v_i^t=I_2/2\). Thus
+\[
+ U=m_A=\frac{1-uv}{2},\quad V=m_B=\frac{v}{2(u+v)},\quad
+ W=m_C+m_D=\frac{u}{2(u+v)} .
+\]
+Write \(s=m_C/W\). The identities used below are
+\[
+ T^2=\frac{v(u+v)}{1-uv},\quad z=\frac vT,\quad
+ \gamma=\frac vu,\quad \sqrt{V/U}=\frac{T}{u+v}.
+\]
+For \(v_i=(X_i,Y_i)\) let \(\delta_{ij}=Y_iX_j-X_iY_j\) and
+\(L_{ij}=h_{ij}\delta_{ij}+2\omega(c_i,c_j)v_i^tv_j\).
+Then \eqref{eq:E} becomes
+\[
+ \sum_{i<j}m_i m_j\delta_{ij}L_{ij}
+ +\kappa\sqrt{\textstyle\prod_i m_i}\sum_{i<j}\delta_{kl}L_{ij}
+\]
+in the chosen ordering, replacing \(\kappa\) by \(-\kappa\) for an
+odd permutation. Translate \(c_A\) to zero. The three
+\(\delta_{Aj}\) equal \(-1\), the two
+\(\delta_{BC},\delta_{BD}\) equal \(u+v\), and \(\delta_{CD}=0\).
+The direct sum divided by \(UW\) is \(sF_{CC}+(1-s)F_{DD}\), since
+\(V/W=v/u\) and \(V(u+v)^2/U=T^2\).
+For the complementary sum put
+\(H=h_{AC}-h_{AD}-h_{BC}+h_{BD}\). Substitution gives
+\[
+ \sum_{i<j}\delta_{kl}L_{ij}
+ =(u+v)H-2(1-uv)\Omega_{BCD}-2v(u+v)\Omega_{ACD}.
+\]
+Multiplying by \(\sqrt{V/U}\) gives \(2F_{CD}\). Thus
+\[
+ \frac{\E}{UW}=sF_{CC}+(1-s)F_{DD}
+          +2\kappa\sqrt{s(1-s)}F_{CD}.
+\]
+Test \(F\) on \((\sqrt s,\pm\sqrt{1-s})\) and interpolate in
+\(\kappa\).
+\end{proof}
+
+\heading{How the paths close}
+Both choices below have \(z(T)=pT/(q+sT^2)\) for positive
+constants \(p,q,s\) local to this paragraph.
+Start at \(T=0\). Stop at the first \(z=1\), including a tangential
+hit, or at \(T=\infty\) if there is no hit. Use the matrix only in
+the open interval. The limiting angles and the endpoints to which
+we join them by straight segments are
+\[
+\begin{array}{c@{\quad}l@{\qquad}l}
+ &\text{limiting angles}&\text{endpoint}\\[2pt]
+ 0 &(0,\pi/2+\alpha_0,\pi/2,\pi/2)&(0,\pi,\pi,\pi)\\
+ z=1 &(0,\pi/2,\pi/2-\beta,\pi/2-\beta)&(0,0,0,0)\\
+ \infty &(0,\pi-\beta_\infty,\pi/2-\beta_\infty,\pi/2-\beta_\infty)
+   &(0,\pi,0,0).
+\end{array}
+\]
+Here \(\alpha_0=\arctan(q/p)\) and
+\(\beta_\infty=\arctan(p/s)\). At each limit the boundary-phase
+argument of Section~\ref{sec:moments} applies. On each open joining
+segment, subtract the indicated endpoint vector. The angular range
+is strictly less than \(\pi/2\), which gives an open semicircle
+after doubling. From the first endpoint to either final endpoint
+the increments are nonconstant across labels, as required.
+
+\heading{First choice}
+Label any two vertices of the zero triangle \(1,2\). Use
+\((A,B,C,D)=(1,2,3,4)\). Set
+\[
+ a=x_1,\quad b=x_2,\quad d=b-a,\qquad
+ m_1=a+d\lambda_1,\quad m_2=b-d\lambda_2.
+\]
+Suppose \(m_1,m_2\ge0\). Substituting \eqref{eq:lambda} in
+\eqref{eq:group} gives
+\[
+ \frac F{wT}=\begin{pmatrix}2z&d-zL\\ d-zL&2(G+\lambda_3z)\end{pmatrix},
+ \qquad G=a/T+bT,\qquad L=\lambda_1/T-\lambda_2T .
+\]
+Its determinant is \(-d^2+2Jz-(L^2-4\lambda_3)z^2\), where
+\[
+ J=2G+dL=(a+m_1)/T+(b+m_2)T>0.
+\]
+Choose \(z=d^2/J\), which has the required form since \(d\ne0\).
+The determinant is nonnegative by the identity
+\[
+ J^2-d^2(L^2-4\lambda_3)
+  =4\bigl[a m_1(1+T^{-2})+b m_2(1+T^2)\bigr].
+\]
+The first diagonal entry is positive, even if the determinant vanishes.
+
+\heading{Second choice}
+If two \(\lambda_i\) are nonpositive, label them
+\(\lambda_2,\lambda_3\) with \(x_2>x_3\). Then \(\lambda_1\ge1\).
+For \((A,B,C,D)=(4,1,2,3)\) choose
+\[
+ z=\frac{T(x_2-x_3)}{1+\lambda_1T^2}.
+\]
+This makes \(F_{CD}/w=T(x_2-x_3)-z(1+\lambda_1T^2)=0\).
+The diagonal entries divided by \(2w\) are
+\[
+ x_2+\gamma x_1+Tz\lambda_3,\qquad x_3+\gamma x_1-Tz\lambda_2 .
+\]
+Both are positive, since \(-\lambda_3<\lambda_1\) and
+\(Tz<(x_2-x_3)/\lambda_1\). Lemmas~\ref{lem:group}
+and~\ref{lem:loop} now settle both choices.
+
+\section{Three varying cotangents}\label{sec:last}
+
+Sort \(x_1<x_2<x_3\). If the first choice fails for both adjacent
+pairs, then
+\[
+ (\lambda_1<0\ \text{or}\ \lambda_2>1),\qquad
+ (\lambda_2<0\ \text{or}\ \lambda_3>1).
+\]
+Indeed, for \(a<b\) the two tests pass whenever the left coefficient
+is nonnegative and the right one is at most one. If \(\lambda_2\le0\),
+the first alternative forces \(\lambda_1<0\), giving the second
+choice. Otherwise \(\lambda_3>1\) and the sum of the coefficients
+forces
+\begin{equation}\label{eq:last}
+ (\lambda_1,\lambda_2,\lambda_3)=(-L,M,N),\qquad
+ N>1,\quad M>0,\quad L=M+N-1>M .
+\end{equation}
+
+\begin{example}
+The remaining case occurs for actual centers. Take
+\[
+ (0,0),\quad(2,0),\quad(1+i/10,\sqrt{299}/10),\quad
+ (2/5+2i,-1-17i/10).
+\]
+The first three form an equilateral triangle of side two with
+\(w=1/5\). For any common radius below one the initial subtraction
+gives the same reduced array. Without further perturbation we get
+\[
+ \begin{gathered}
+ x_1=81/8,\qquad x_2=129/8,\qquad x_3=137/8+\sqrt{299}/2,\\
+ M=(17\sqrt{299}-196)/20,\qquad N=20.
+ \end{gathered}
+\]
+Indeed \(x_1+(x_2-x_1)\lambda_1<0\) and
+\(x_3-(x_3-x_2)\lambda_3<0\), while only one \(\lambda_i\)
+is negative.
+\end{example}
+
+We keep \(\theta_4=0\) and write \(k_i=\cot\theta_i\),
+\(0<\theta_i<\pi\), for \(1\le i\le3\). The point of the extra
+freedom is to cancel the entire coefficient of \(\kappa\).
+The same cancellation will make the rest of the expression affine
+in the admissible masses. Put
+\[
+ A=x_2-x_1,\qquad B=x_3-x_1,\qquad C=x_3-x_2 .
+\]
+In the coefficient of \(\kappa\) below, the constant term pairs
+with a product of two cotangents. Fixing that product cancels
+the constant and leaves a linear equation for the third cotangent.
+For \(0<a<\infty\) take
+\begin{equation}\label{eq:cot}
+ b=\frac1{Na},\qquad c=\frac{Bb+Ca}{A+Lb+Ma},\qquad
+ (k_1,k_2,k_3)=(-a,b,c).
+\end{equation}
+Then \(ab<1\), \(c>0\) and \(Mc<B\), the last inequality following
+from \(BA+B(L-M)b+M(B-C)a>0\).
+
+For a balanced \(p\) put \(q_i=2p_i\sin^2\theta_i\) for \(1\le i\le3\).
+The real and imaginary parts of balance and the total mass give
+\begin{equation}\label{eq:q}
+ \sum_i q_i=1,\qquad \sum_i k_iq_i=0,\qquad
+ m=\sum_i k_i^2q_i\le1,\qquad 2p_4=1-m .
+\end{equation}
+Use cyclic triples \((i,j,k)\) in \((1,2,3)\), and let
+\(d_i=k_k-k_j\). Translate \(c_4\) to zero. Then
+\(\omega(c_j,c_k)=w\lambda_i\), and
+\(\sin(\theta_j-\theta_k)=\sin\theta_j\sin\theta_k\,d_i\).
+The corresponding cosine uses \(1+k_jk_k\) in place of \(d_i\).
+Thus \eqref{eq:E} gives
+\begin{equation}\label{eq:affine}
+ \begin{aligned}
+ 2\E/w &=(1-m)\sum_i x_i q_i+
+       \sum_i\lambda_i q_jq_k d_i(1+k_jk_k)\\
+ &\quad+\kappa\sqrt{(1-m)q_1q_2q_3}\,\mathcal B,\\
+ \mathcal B&=\sum_i x_i d_i+\sum_i\lambda_i(1+k_jk_k).
+ \end{aligned}
+\end{equation}
+By \eqref{eq:cot},
+\[
+ \mathcal B=1+Bb+Ca-Ac-Lbc-Mac-Nab=0.
+\]
+The feasible \(q\)'s form a segment. The direction \(d=(d_1,d_2,d_3)\)
+is nonzero and annihilates the two linear constraints in
+\eqref{eq:q}. Since \(\sum_i k_i^2 d_i=-d_1d_2d_3\), the coefficient
+of \(t^2\) in the first line of \eqref{eq:affine} at \(q+td\) is
+\(d_1d_2d_3\mathcal B=0\). It remains to check its endpoints.
+
+Before imposing \(m\le1\), the segment joins the faces \(q_3=0\)
+and \(q_2=0\), since \(q_1=0\) is impossible. At \(q_3=0\) we have
+\(m=ab<1\), and the first line equals
+\[
+ (1-ab)\frac{x_1 b+x_2 a+Nab}{a+b}>0 .
+\]
+At \(q_2=0\) we have \(m=ac\), and when \(ac\le1\) the value is
+\[
+ (1-ac)\frac{x_1 c+x_3 a-Mac}{a+c}\ge0
+\]
+because \(Mc<B<x_3\). In particular, the two positive cotangents
+may coincide. In fact \(b-c\) changes sign along the path.
+At \(b=c\) the entire segment has \(m=ab=1/N<1\), so these two
+face checks suffice.
+
+Only if \(ab<1<ac\) is the second face cut off. Then \(c>b\),
+and the replacement endpoint has \(m=1\) and all \(q_i>0\).
+Averaging \((k_\nu-k_j)(k_\nu-k_k)\) with weights \(q_\nu\) gives
+\[
+ 1+k_jk_k=q_i(k_i-k_j)(k_i-k_k).
+\]
+Each term \(q_jq_k d_i(1+k_jk_k)\) therefore equals
+\(q_1q_2q_3(a+b)(a+c)(c-b)>0\). Their weighted sum is positive
+because \(\sum\lambda_i=1\). This proves \(\E\ge0\) throughout.
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:four}]
+The limits of the angles in \eqref{eq:cot} at zero and infinity are
+\[
+ (\pi/2,0,\arccot(B/L),0),\qquad
+ (\pi,\pi/2,\arccot(C/M),0).
+\]
+Both inverse cotangents belong to \((0,\pi/2)\). The boundary-phase
+argument applies at both limits. Join the first linearly from zero
+and the second linearly to \((\pi,0,0,0)\). On the open segments
+the doubled phases lie in an open semicircle. This gives winding
+number \(-1\) on the first ball and zero on the rest.
+The two choices in Section~\ref{sec:group} and the zero-area case
+exhaust the other possibilities. Proposition~\ref{prop:test}
+and Lemma~\ref{lem:loop} prove the theorem.
+\end{proof}
+
+\division{II}{Eight balls}
+\section{A compact set for the maximum principle}\label{sec:max}
+
+The four positive choices of sign in Theorem~\ref{thm:eight}
+give a real orthonormal basis of \(\C^2\), since
+\(1/3+(2/3)\cos(2\pi/3)=0\). Hence the least center distance is
+\(\sqrt2\) and \(\dist(0,K_\rho)=1-\rho\).
+We use the slicing argument of \cite[Proposition~7]{WP}.
+It suffices to prove the inclusion in two dimensions at the smallest
+radius. Indeed, fix \(w\) with \(|w|^2\le\rho^2-r_*^2\). The slice
+at \(w\) of each ball of radius \(\rho\) contains the corresponding
+two-dimensional ball of radius \(r_*\). Restrict any polynomial to
+that slice and apply the two-dimensional inclusion.
+
+From here on work in \(\C^2\) and put
+\[
+ r=r_*=\sqrt{9999/20000},\quad R=31/50,\quad
+ K=K_r,\quad X=\ball(0,R).
+\]
+Thus \(2-4r^2=1/5000\). Our goal is \(X\subseteq\widehat K\).
+All terminating decimals in this part denote exact rationals.
+
+\heading{The real frame}
+Write \(e_0,\ldots,e_3\) for the standard real basis in \(\R^4\)
+and \(\mathcal C=\{\pm e_j:0\le j\le3\}\). Equip this space with
+the orthogonal complex structure
+\begin{equation}\label{eq:J}
+ J=\frac1{\sqrt3}
+ \begin{pmatrix}
+ 0&-1&-1&-1\\
+ 1&0&-1&1\\
+ 1&1&0&-1\\
+ 1&-1&1&0
+ \end{pmatrix}.
+\end{equation}
+For \(E=(0,2,-1,-1)/\sqrt6\) we have \(JE=(0,0,1,-1)/\sqrt2\).
+The complex isometry
+\[
+ \Phi(z,w)=(\Re z)e_0+(\Im z)Je_0+(\Re w)E+(\Im w)JE
+\]
+sends the positive choices of center to \(e_0,e_1,e_2,e_3\) in order.
+This follows by substitution, or by checking the orthonormal columns
+and \(\Phi(iz,iw)=J\Phi(z,w)\).
+
+\heading{The role of the central ball}
+The boundary image of a continuous disc with boundary in \(K\)
+lies in a single ball by connectedness.
+Thus a single analytic disc with such a boundary cannot reach the
+origin. Instead we construct a compact \(L\supset X\cup K\) and
+show that for any polynomial \(P\) and \(\varepsilon>0\), every
+maximum on \(L\) of
+\[
+ u(p)=|P(p)|^2+\varepsilon\|p\|^2
+\]
+lies in \(K\). Put \(M=\max_L u\). For a nonconstant holomorphic
+disc \(f\) continuous on the closed unit disc,
+\[
+ \Delta(u\circ f)=4|(P\circ f)'|^2+4\varepsilon\|f'\|^2
+\]
+is nonnegative and cannot vanish identically. If \(u\le M\) on the
+boundary image, the strong maximum principle gives \(u<M\) at every
+interior parameter. In particular we may use an interior point of
+one such disc to bound a boundary value of another. This argument
+makes no initial assumption about the hull of \(K\).
+
+\heading{An ellipsoid for each center and angle}
+The two-ball hull problem was studied by Mueller \cite{M}. We derive
+the enlargement needed here directly. Set
+\begin{equation}\label{eq:constants}
+ \begin{gathered}
+ s=\frac{1+R^2-r^2}{2R},\qquad b=\sqrt{1-s^2},\qquad
+ d=\arccos\frac{R^2+r^2-1}{2Rr},\\
+ \lambda=\frac{\log(r/R)}d,\qquad k=\frac{s+\lambda b}{2}.
+ \end{gathered}
+\end{equation}
+Thus \(0<d<\pi\), \(r\sin d=b\). The bounds justified in
+Section~\ref{sec:arithmetic} are
+\begin{equation}\label{eq:constbounds}
+ 0.71326<s<0.71327,\quad 0.70089<b<0.70090,\quad k>0.38367 .
+\end{equation}
+Fix \(a\in\mathcal C\). Use unitary coordinates with
+\(z=\rip{p}{a}+i\rip{p}{Ja}\) and transverse coordinate \(w\).
+The squared radii of the two circular fibers, where they exist, are
+\[
+ A=R^2-|z|^2,\qquad B=r^2-|z-1|^2 .
+\]
+For \(0\le\phi\le d\) interpolate with weights
+\[
+ \alpha=e^{\lambda\phi}\frac{\sin(d-\phi)}{\sin d},\qquad
+ \beta=e^{\lambda\phi}\frac{R\sin\phi}{b}.
+\]
+Let \(L\) be the union over \(a,\phi\) of the ellipsoids
+\begin{equation}\label{eq:ell}
+ G_{a,\phi}(p)=\alpha A+\beta B-|w|^2\ge0.
+\end{equation}
+The weights are nonnegative, with sum bounded away from zero. The
+endpoint weights are \((1,0)\) and \((0,1)\). Thus \(X\cup K\subset L\)
+and \(L\) is compact by continuity and uniform boundedness of the
+ellipsoids.
+
+\Needspace{5\baselineskip}
+\begin{lemma}\label{lem:graph}
+No point of \(L\setminus(X\cup K)\) maximizes \(u\) on \(L\).
+\end{lemma}
+\begin{proof}
+Choose a center whose family contains a putative maximum and let
+\(H(z)=\max_{0\le\phi\le d}(\alpha A+\beta B)\).
+We must have \(H=|w|^2\), since an interior point admits a small
+complex line disc. Both endpoint values are strictly smaller.
+Also \(H>0\), since otherwise \(A,B<0\) and every weighted value
+would be negative.
+
+Set \(T=RB/b-A\cot d\). The quantity being maximized is
+\[
+ e^{\lambda\phi}(A\cos\phi+T\sin\phi).
+\]
+Its positive interior maximum occurs at
+\(\phi=\arg(A+iT)+\arctan\lambda\) modulo \(2\pi\).
+Stationary points are \(\pi\) apart and \(d<\pi\). Thus the maximizing
+branch is unique and continues locally by the strict endpoint gaps.
+Consequently
+\[
+ \log H=\log|A+iT|+\lambda\phi-\tfrac12\log(1+\lambda^2).
+\]
+This function is harmonic. Indeed, \(B=A+2(\Re z-Rs)\) and
+\(R/b-\cot d=s/b\), so with \(c=R(s+ib)\) we obtain
+\[
+ A+iT=-(1+is/b)(z-c)(\overline z-c).
+\]
+The log modulus and a local argument of the product are harmonic
+away from its zeros. Take a harmonic conjugate of \(\tfrac12\log H\)
+and exponentiate the resulting holomorphic function. Its phase can
+be chosen to give the prescribed value \(w\) at our point. Its graph
+lies in \(L\), because the squared modulus is \(H\). A small disc
+in this graph contradicts maximality.
+\end{proof}
+
+\section{Localizing the remaining sphere}\label{sec:sphere}
+
+Only \(\partial X\setminus K\) remains to be examined. At \(p=Rv\),
+\(\|v\|=1\), write \(t_i=|v_i|\) and
+\(u_i=|\rip{v}{Je_i}|\). Choose \(a=\pm e_i\) with
+\(\rip{v}{a}=t_i\). At \(\phi=0\) the defining function in
+\eqref{eq:ell} vanishes and its derivative is
+\[
+ (\lambda+s/b)A+2R^2(t_i-s)/b
+ =\frac{2R^2}{b}\bigl[t_i+k(1-t_i^2-u_i^2)-s\bigr].
+\]
+A positive derivative makes \(p\) interior to \(L\). Hence it suffices
+to treat directions satisfying
+\begin{equation}\label{eq:sphere}
+ t_i+k(1-t_i^2-u_i^2)\le s\qquad(0\le i\le3).
+\end{equation}
+
+\heading{Symmetry}
+A signed permutation commuting or anticommuting with \(J\) preserves
+\(L\) by \eqref{eq:ell}. It transports holomorphic discs as sets,
+with conjugation of the source parameter in the antiunitary case.
+No symmetry of \(P\) is required. Identify the basis with the
+quaternions \(1,\mathbf i,\mathbf j,\mathbf k\). Then \(J\) is left
+multiplication by \((\mathbf i+\mathbf j+\mathbf k)/\sqrt3\).
+Right multiplication by signed basis units can move a largest absolute
+coordinate to a nonnegative \(v_0\). The map
+\((v_0,v_1,v_2,v_3)\mapsto(v_0,-v_2,-v_1,-v_3)\) anticommutes with
+\(J\) and reverses the \(Je_0\) component. We may therefore work with
+\[
+ v=\Phi(x_0+iy_0,W),\qquad x_0=\max_i|v_i|,\quad
+ y_0\ge0,\quad w_0=|W|.
+\]
+
+\begin{test}\label{test:sphere}
+Under \eqref{eq:sphere} we have \(x_0\ge0.60\) and \(w_0\le0.22\).
+\end{test}
+\begin{proof}
+The routine \texttt{sphere} covers the chart
+\((C,a_1,a_2,a_3)/\sqrt D\) where \(C=2^{16}\), \(|a_j|\le C\)
+and \(D=C^2+\sum_j a_j^2\). Each subdivision bisects all three
+closed intervals. Let \(D_-,D_+\) be bounds from the individual
+squares on a box. The desired conclusion holds there if
+\[
+ 25C^2\ge9D_+,\qquad
+ 10^4\sum_{1\le j<l\le3}\max_{\rm box}|a_j-a_l|^2
+ \le3\cdot22^2D_- .
+\]
+Indeed the sum of the three squared differences divided by three is
+the squared length perpendicular to \((1,1,1)\) in the last three
+coordinates before normalization.
+
+Alternatively bound the absolute unnormalized coordinate by
+\(X_-\le X\le X_+\) and the absolute companion, multiplied by
+\(\sqrt3\) before normalization, by \(Y_+\). The latter is the
+absolute value of a linear form from a column of \(\sqrt3J\).
+A sufficient condition for violating \eqref{eq:sphere} is
+\[
+ 9\cdot10^{10}X_-^2D_->
+ \bigl(3\cdot32960D_++38367(3X_+^2+Y_+^2)\bigr)^2 .
+\]
+This follows by clearing denominators in
+\(t_i>0.32960+0.38367(t_i^2+u_i^2)\) and squaring nonnegative
+sides, using \eqref{eq:constbounds}. Of \(96\,361\) boxes visited,
+\(12\,045\) subdivide, \(74\,016\) pass the derivative test and
+\(10\,300\) satisfy the localization bounds.
+\end{proof}
+
+Set \(t=s-x_0\), \(h=b-y_0\) and \(k_0=0.38367\).
+By \eqref{eq:sphere} and Finite test~\ref{test:sphere},
+\begin{equation}\label{eq:th}
+ k_0w_0^2\le t<0.114,\qquad
+ -1.02t+0.625w_0^2\le h\le0.335w_0^2 .
+\end{equation}
+For the lower bound on \(h=b-\sqrt{1-(s-t)^2-w_0^2}\), first vary
+\(t\) at \(w_0=0\). The derivative is at least \(-s/b>-1.02\).
+Then vary \(w_0^2\), with derivative \(1/(2y_0)\ge0.625\) since
+\(x_0\ge0.60\). For the upper bound, \(h\) decreases with \(t\).
+At \(t=k_0w_0^2\) one has
+\[
+ h=\frac{f w_0^2}{b+\sqrt{b^2-fw_0^2}},\qquad
+ f=1-2sk_0+k_0^2w_0^2 .
+\]
+By \eqref{eq:constbounds} and \(w_0\le0.22\), \(f<0.461\) and the
+denominator exceeds \(1.38\). This proves \eqref{eq:th}.
+
+\section{Discs through the localized points}\label{sec:discs}
+
+The remaining points are near the complex axis through \(e_0\).
+We first solve for the transverse coordinate on a disc and then
+adjust its axial position. Cyclic symmetry makes the first
+nonconstant axial term cubic. Its effect at the transverse solution
+will therefore be small compared with the quadratic displacement
+in \eqref{eq:th}.
+
+\heading{The coefficient arrays}
+Use \(Q=10^8\). The data \texttt{COEFFICIENTS} in \texttt{verify.py}
+consist of twenty integer arrays in units \(1/Q\). Each starts with
+a positive real \(a_0\) and lists the real and imaginary parts of
+\(b_j,a_j\), in that order, for \(1\le j\le n\). After division by
+\(Q\) the polynomials and physical disc for \(q=(x,y)\) are
+\begin{equation}\label{eq:disc}
+ \begin{gathered}
+ D(\zeta)=\sum_{j=1}^n b_j\zeta^{3j},\qquad
+ F(\zeta)=a_0\zeta+\sum_{j=1}^n a_j\zeta^{3j+1},\\
+ f_q(\zeta)=R\Phi\bigl(s+ib-(x+iy)+D(\zeta),F(\zeta)\bigr).
+ \end{gathered}
+\end{equation}
+Replacing \(\zeta\) by \(\xi\zeta\) cycles the last three real
+coordinates of the image. This permutation preserves \(L\).
+
+On the triangle
+\[
+ T=\{0\le x\le0.002,\ -1.03x\le y\le1.2x\}
+\]
+use the array \texttt{primary} throughout. On the polygon
+\[
+ B_*=\{0.0014\le x\le0.13,\ -1.03x\le y\le\min(1.95x,0.0312)\}
+\]
+use the sixteen \texttt{mesh} arrays, indexed by lower and upper
+vertices in that order at each successive abscissa
+\[
+ 0.0014,\quad 0.004,\quad 0.008,\quad 0.016,\quad
+ 0.033,\quad 0.064,\quad 0.095,\quad 0.13 .
+\]
+As in Figure~\ref{fig:regions}, the upper slope changes at the
+fourth column. Divide the first four
+strips along the lower-left to upper-right diagonal and the last
+three along the other diagonal. Interpolate the arrays affinely on
+each triangle. The interpolants agree on common edges.
+All seventeen arrays have \(n=35\). The three \texttt{auxiliary}
+arrays with \(n=20\) will be used for boundary values.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[font=\footnotesize, line join=round, line cap=round]
+ \definecolor{ink}{RGB}{27,68,88}
+ \definecolor{paperblue}{RGB}{228,240,245}
+ \fill[paperblue] (0,0)--(2.65,1.68)--(2.65,-1.442)--cycle;
+ \draw[ink,thick] (0,0)--(2.65,1.68)--(2.65,-1.442)--cycle;
+ \draw[gray,thin,dashed] (-.18,0)--(2.98,0);
+ \node[below left] at (0,0) {$0$};
+ \node[above left,rotate=0] at (1.48,.95) {$y=1.2x$};
+ \node[below left] at (1.78,-.96) {$y=-1.03x$};
+ \node at (1.82,.38) {$T$};
+ \node[below] at (2.65,-1.48) {$x=0.002$};
+ \begin{scope}[shift={(4.15,.77)}]
+ \fill[paperblue] (.077,-.03028)--(.077,.05733)--(.88,.6552)
+       --(7.15,.6552)--(7.15,-2.8119)--cycle;
+ \foreach \x/\a/\b [count=\i] in {
+ .077/-.030282/.05733,.22/-.08652/.1638,.44/-.17304/.3276,
+ .88/-.34608/.6552,1.815/-.71379/.6552,3.52/-1.38432/.6552,
+ 5.225/-2.05485/.6552,7.15/-2.8119/.6552}{
+   \coordinate (l\i) at (\x,\a);
+   \coordinate (h\i) at (\x,\b);
+   \draw[ink!70] (l\i)--(h\i);
+ }
+ \foreach \i/\j in {1/2,2/3,3/4,4/5}{\draw[ink!70] (l\i)--(h\j);}
+ \foreach \i/\j in {5/6,6/7,7/8}{\draw[ink!70] (h\i)--(l\j);}
+ \draw[ink,thick] (l1)--(h1)--(h4)--(h8)--(l8)--cycle;
+ \draw[dashed,thin,gray] (0,0)--(7.47,0);
+ \node[above] at (.88,.69) {$x=0.016$};
+ \node[above] at (5.1,.69) {$y=0.0312$};
+ \node[below left] at (l2) {$B_*$};
+ \node[below] at (1.4,-.88) {$x=0.0014$};
+ \draw[thin] (.077,-.03028)--(.95,-.88);
+ \node[below] at (6.84,-2.84) {$x=0.13$};
+ \end{scope}
+\end{tikzpicture}
+\caption{The primary triangle and the fourteen triangles of the mesh,
+drawn with different scales. The dashed lines mark \(y=0\).
+The four leftmost columns of the mesh control the entire sloping
+upper edge.}\label{fig:regions}
+\end{figure}
+
+\begin{test}\label{test:inverse}
+Let \(\rho=9/25\). Over each group of vertex arrays form
+\[
+ \ell=\min\Bigl(a_0-\sum_{j\ge1}|a_j|\rho^{3j}\Bigr),\qquad
+ m=\max\sum_{j\ge1}|b_j|\rho^{3j-3}.
+\]
+Then \(\rho\ell>0.22\) and \(m<\eta\ell^3\), with \(\eta=0.8\)
+for the primary array and separately for the first four mesh columns,
+and \(\eta=1.2\) for the whole mesh.
+\end{test}
+\begin{proof}
+The routine \texttt{inverse\_bounds} uses
+\((\lfloor\sqrt{X^2+Y^2}\rfloor+1)/Q\) as an upper bound for
+\(|(X+iY)/Q|\). It performs the two comparisons with rational
+arithmetic. The triangle inequality preserves these lower and upper
+bounds under affine interpolation on each triangle of the group.
+\end{proof}
+
+\begin{lemma}\label{lem:hit}
+Every point \(Rv\) in the normalized chart satisfying \eqref{eq:sphere}
+occurs at an interior parameter of some \(f_q\) in these two families.
+\end{lemma}
+\begin{proof}
+On \(|\zeta|=\rho\), Finite test~\ref{test:inverse} gives
+\(|F(\zeta)-a_0\zeta|+|W|<a_0\rho\).
+By Rouch\'e's theorem \(F(\zeta)=W\) has a unique root inside,
+counted with multiplicity. It varies continuously with \(q\) by
+simplicity and uniqueness, including across common edges.
+At this root \(|F|\ge\ell|\zeta|\), so
+\[
+ |\zeta|\le w_0/\ell,\qquad |D(\zeta)|\le m|\zeta|^3\le\eta w_0^3 .
+\]
+By \eqref{eq:disc} we need to solve
+\begin{equation}\label{eq:fixed}
+ q=\Psi(q)=(t,h)+(\Re D(\zeta),\Im D(\zeta)).
+\end{equation}
+Write \(\Psi(q)=(X',Y')\). For both regions \eqref{eq:th} gives
+\[
+ Y'+1.03X'\ge0.01t+(0.625-1.44\eta w_0)w_0^2\ge0 ,
+\]
+where \(1.44\) bounds the length of the normal \((1.03,1)\).
+
+If \(t\le0.0017\), then \(w_0<0.067\). On \(T\) the map \(\Psi\)
+is constant. Its value lies in \(T\), since
+\[
+ \begin{aligned}
+ 0&\le (k_0-0.8w_0)w_0^2\le X'\le0.0017+0.8(0.067)^3<0.002,\\
+ Y'-1.2X'&\le(0.335-1.2k_0+1.57\cdot0.8\cdot0.067)w_0^2\le0 .
+ \end{aligned}
+\]
+Thus this value solves \eqref{eq:fixed}.
+
+If \(t\ge0.0017\), work on \(B_*\). We check that for \(q\) on
+each edge, \(\Psi(q)\) lies in the corresponding closed inward
+half-plane. The lower edge was handled above. On the left edge use
+\(\eta=0.8\). If \(w_0\le0.067\), then
+\(X'\ge0.0017-0.8(0.067)^3>0.0014\). Otherwise use
+\(X'\ge(k_0-0.8w_0)w_0^2\), increasing on \([0.067,0.22]\)
+and already greater than \(0.0014\) at the left endpoint.
+For the right and horizontal upper edges we have
+\[
+ X'\le0.114+1.2(0.22)^3<0.13,\quad
+ Y'\le0.335(0.22)^2+1.2(0.22)^3<0.0312.
+\]
+On the sloping upper edge only the first four columns are used, so
+\[
+ Y'-1.95X'\le(0.335-1.95k_0+2.2\cdot0.8\cdot0.22)w_0^2\le0 .
+\]
+
+Apply Brouwer's theorem to \(\Psi\) followed by nearest-point
+projection onto the compact convex polygon \(B_*\). At a fixed
+point \(q\) of the composition, \(\Psi(q)-q\) points into all active
+half-planes. If nonzero, a sufficiently small positive step along it
+stays in the polygon and moves closer to \(\Psi(q)\), contradicting
+the projection property. Hence \(\Psi(q)=q\).
+\end{proof}
+
+\section{From finitely many corners to whole boundaries}\label{sec:boundary}
+
+To apply the maximum principle to Lemma~\ref{lem:hit} we need
+\(u\le M\) on the boundary of each disc. Most boundary arcs fit
+directly into the ellipsoids of \eqref{eq:ell}. On a short part of
+the primary boundary we obtain the same bound by a second application
+of the disc maximum principle.
+
+\heading{Angular interpolation}
+A parameter triangle times an angular interval will be called a
+prism. There are six corners, one for each vertex at each end of the
+interval. Write \(c_j\) for the coefficient of degree \(j\ge1\)
+in either component of the normalized disc. Their degrees are disjoint.
+For the boundary curve \(\gamma(\theta)=f_q(e^{i\theta})\) we have
+\(\|\gamma''\|\le R\sum_j j^2|c_j|\).
+
+For each denominator \(N\) the routine \texttt{nodes} uses consecutive
+powers of
+\[
+ \xi_N=\frac{N^2-1+2Ni}{N^2+1},\qquad
+ 0\le l\le\lceil1.048N\rceil\quad\text{for the exponent }l.
+\]
+The angle step \(2\arctan(1/N)\) is at most \(2/N\). The intervals
+cover \([0,2\pi/3]\) since
+\(\arctan(1/N)\ge1/N-1/(3N^3)\) and \(N\ge1000\).
+The distance from the curve to the chord at the same angle fraction
+is bounded by
+\begin{equation}\label{eq:sag}
+ S_N=\frac{R}{2N^2}\sum_j j^2|c_j|.
+\end{equation}
+Indeed, apply the scalar interpolation bound
+\(\|\gamma''\|_\infty(\Delta\theta)^2/8\) to every real unit projection.
+The routine \texttt{sag} rounds an upper bound for \(QS_N\) up to
+an integer. For interpolated discs take the largest of the three
+vertex bounds, using convexity of the norm.
+
+\heading{The direct inclusion}
+Section~\ref{sec:arithmetic} bounds the error in each physical point
+evaluation by \(200/Q\). For a direct prism \texttt{arcs} selects
+one signed center and one support angle \(\phi\) for all six corners.
+The test asks that the ellipsoid contain the closed ball of radius
+\begin{equation}\label{eq:direct}
+ 200/Q+S_N
+\end{equation}
+about each computed corner. At a fixed boundary angle the disc is
+affine in \(q\). Thus the true point differs from a convex combination
+of the computed corners by at most \eqref{eq:direct}. The weights
+are the three barycentric weights times the two chord weights.
+Convexity of the single ellipsoid proves inclusion, by adding the same
+error vector to each corner before taking the combination.
+
+Use \(N=6400\) on the fourteen mesh triangles and \(N=22000\) on
+\(T\). On \(T\) the routine \texttt{primary} keeps only direct
+inclusions whose score surplus after all allowances exceeds \(9000/Q\).
+It assigns the other \(976\) intervals to the three auxiliary arrays.
+The rotation symmetry covers the other two sectors of each original
+disc.
+
+\heading{Translated auxiliary discs}
+Let \(U\) have columns \(e_2,e_0,-e_3,e_1\). It anticommutes with
+\(J\) and preserves \(L\). For a remaining primary prism work in
+the chart
+\[
+ p=U^{-1} f_q(e^{i\theta}),\qquad
+ U^{-1}(v_0,v_1,v_2,v_3)=(v_2,v_0,-v_3,v_1).
+\]
+Write \(g\) for the disc \eqref{eq:disc} of the assigned auxiliary
+array with \(x=y=0\). At the six corners let \(p_i\) be the true
+points in this chart, and \(\wt p_i\) their computed approximations.
+Choose complex rationals \(\tau_i\) of modulus less than one and put
+\[
+ d_i=\wt p_i-\wt g(\tau_i).
+\]
+The numerical choice aims to match the transverse coordinate, but
+the argument works for any parameters passing the tests.
+
+With the six weights \(\mu_i\) from angular and barycentric
+interpolation put
+\[
+ \tau=\sum_i\mu_i\tau_i,\qquad
+ \Delta=\max_{i,j}|\tau_i-\tau_j|,\qquad \sigma\ge\max_i|\tau_i|.
+\]
+Then \(|\tau|<1\). For the coefficients of \(g\) define
+\[
+ H_g=R\sum_{j\ge2}j(j-1)|c_j|\sigma^{j-2},\qquad
+ E_g=5H_g\Delta^2/24.
+\]
+Taylor expansion on the segments from \(\tau\) to the \(\tau_i\)
+cancels the linear terms and yields
+\begin{equation}\label{eq:variance}
+ \left\|g(\tau)-\sum_i\mu_i g(\tau_i)\right\|
+ \le\frac{H_g}{2}\sum_i\mu_i|\tau_i-\tau|^2\le E_g.
+\end{equation}
+Indeed the variance is
+\(\tfrac12\sum_{i\ne j}\mu_i\mu_j|\tau_i-\tau_j|^2\), and
+\(1-\sum_i\mu_i^2\le5/6\). The routine \texttt{err\_aux} uses
+the next strictly larger hundredth above the largest modulus for \(\sigma\), and bounds
+\(QE_g\) from above by integer and rational arithmetic.
+
+The disc
+\begin{equation}\label{eq:aux}
+ \zeta\longmapsto g(\zeta)+p-g(\tau)
+\end{equation}
+passes through \(p\) at \(\tau\). By \eqref{eq:sag} and
+\eqref{eq:variance} its translation differs from \(\sum_i\mu_i d_i\)
+by at most \(400/Q+S_{22000}+E_g\), charging one primary and one
+auxiliary evaluation. Now take \(N=2400\) on the auxiliary circle.
+For each interval the routine \texttt{auxscores} checks one ellipsoid
+for both endpoints and all six translations. At the computed points
+\(\wt g(\xi_N^l)+d_i\) and their successors it uses the error radius
+\begin{equation}\label{eq:auxbudget}
+ 600/Q+S_{22000}+S_{2400}+E_g .
+\end{equation}
+The extra \(200/Q\) pays for evaluation of the auxiliary boundary.
+The same convex combination argument as before puts the corresponding
+arc of \eqref{eq:aux} in \(L\).
+
+An arbitrary translation can destroy the cyclic symmetry. For this
+reason the test includes each of the three cyclic permutations of
+the last three coordinates of every \(d_i\). Returning any sector
+of the auxiliary boundary to the first sector applies precisely one
+of these permutations to the translation. Orthogonality preserves
+the error estimates. This proves full boundary inclusion in \(L\).
+
+Transport \eqref{eq:aux} by \(U\) and conjugate the disc parameter.
+Its image contains \(Up\) at an interior parameter and its boundary
+lies in \(L\). Thus \(u(Up)<M\). Cycling the original primary disc
+and the corresponding auxiliary image gives the same conclusion on
+the other sectors. The two applications of the maximum principle
+are in a definite order. Only auxiliary boundaries and direct arcs
+need to be contained in \(L\).
+
+\section{Arithmetic of the certificate}\label{sec:arithmetic}
+We give the error estimates that turn the finite comparisons into
+the inclusions used above. The scales are
+\[
+ Q=10^8,\qquad P_0=10^9,\qquad H_0=10^{24}.
+\]
+Floating point in \texttt{guide} proposes a signed axis and a table
+index. In \texttt{parameters} it proposes the interior parameters,
+then stored as integer pairs divided by \(P_0\). Their squared
+moduli are checked exactly. Only integer or rational inequalities
+certify an inclusion.
+
+\heading{Scalar bounds}
+In \texttt{constants} set
+\[
+ b_*=\frac{700893307982990}{10^{15}},\qquad
+ \lambda_*=\frac{77161198133318}{10^{15}} .
+\]
+Squaring rational endpoints proves \(|b-b_*|<10^{-15}\). To
+enclose \(\lambda\) we use
+\[
+ d=\frac{\pi}{2}+\arctan\frac{1-r^2-R^2}{2Rb},\qquad
+ \log(r/R)=\arctanh\frac{r^2-R^2}{r^2+R^2}.
+\]
+Use Machin's identity
+\(\pi=16\arctan(1/5)-4\arctan(1/239)\). Each twenty-term odd
+series has error at most \((1/5)^{41}/(1-1/25)<10^{-27}\).
+Substituting \(b_*\) changes the arctangent argument by less than
+\(10^{-15}\), as its absolute derivative in \(b\) is less than one
+there. Thus the approximation to \(d\) has error below
+\(2\cdot10^{-15}\). The rational comparisons give \(d>6975/4096\),
+\(|\lambda-\lambda_*|<10^{-14}\) and \eqref{eq:constbounds}.
+
+\heading{The support table}
+The routine \texttt{supports} uses \(\phi=j/4096\),
+\(0\le j\le6975\), and the endpoint \(d\). For
+\(q_*=\exp((\lambda+i)/4096)\) the weights at index \(j\) are
+\[
+ \Re(q_*^j)-\cot d\,\Im(q_*^j),\qquad (R/b)\Im(q_*^j).
+\]
+The endpoint is exactly \((0,1)\). Each stored component divided
+by \(Q\) differs from its weight by less than \(2/Q\), as follows.
+
+With \(\lambda_*\) in place of \(\lambda\) the exponential series
+through degree eight has tail at most \(2(2/4096)^9/9!<10^{-31}\).
+At scale \(H_0\) each complex multiplication followed by flooring
+introduces at most \(2/H_0\) in norm. In the recurrence for the
+series terms the preceding error is multiplied by at most \(2/4096\),
+so the error in the sum is below \(32/H_0\) relative to the
+exponential using \(\lambda_*\). Including the substitution error
+gives a one-step error below \(4\cdot10^{-18}\). Both multipliers
+have modulus below \(1.00002\). The error through \(6975\) powers
+is bounded by
+\[
+ 6975(1.00002)^{6974}(4\cdot10^{-18}+2/H_0)<4\cdot10^{-14}.
+\]
+The factors \(-\cot d=(1-r^2-R^2)/(2Rb)\) and \(R/b\) have
+errors below \(10^{-14}\) after substitution and truncation. The
+final floors to scale \(Q\) therefore give the claimed tolerance.
+
+\heading{Point evaluations}
+In \texttt{nodes} the exact unit step is rational. Each multiplication
+at scale \(H_0\) costs at most \(2/H_0\) in norm. There are fewer
+than \(105\,000\) steps, so after flooring to scale \(P_0\) the
+node error is at most \(2/P_0\). Interior parameters are exact at
+this scale. In \texttt{evaluate}, powers are obtained by repeated
+complex multiplication and flooring at scale \(P_0\). The successive
+errors satisfy
+\[
+ e_{j+1}\le(1+2/P_0)e_j+4/P_0,\qquad e_0=0 .
+\]
+Thus \(e_j\le5j/P_0\) through degree \(106\). The sum of the absolute
+real and imaginary parts of the coefficients is at most three by
+\texttt{unpack}. The resulting normalized error is at most
+\(3\cdot530/P_0\), plus \(4/Q\) for the four floors and the rounded
+constant \(s+ib\). Parameter shifts at vertices are exact at scale \(Q\).
+
+In \texttt{actual} the stored matrix divided by \(Q\) represents
+\(R\Phi\) acting on row vectors. The errors for \(R/\sqrt3\),
+\(R/\sqrt6\), \(R/\sqrt2\) are at most \(1/Q\) by squaring.
+Counting the doubled entry gives a Frobenius bound
+\(\sqrt{3+6+2}/Q\). The rounded input has norm at most eight by
+the component check. Including final floors, the physical error is
+\[
+ R(3\cdot530/P_0+4/Q)+8\sqrt{11}/Q+2/Q<200/Q .
+\]
+
+\heading{Ellipsoid scores}
+At a computed physical point \(v\) put \(x=\rip{v}{a}\) for the
+chosen signed center \(a\), and \(z_2=x^2+\rip{v}{Ja}^2\).
+Equation~\eqref{eq:ell} becomes
+\[
+ G=\alpha R^2+\beta(2x-(1-r^2))
+       -(\alpha+\beta-1)z_2-\|v\|^2 .
+\]
+The routine \texttt{scores} returns an integer in units \(1/Q\).
+It computes the square of the companion coordinate by squaring
+the dot product with a column of \(\sqrt3J\) and dividing by three. The code floors \(Qz_2\) and \(Q\|v\|^2\) and
+performs one final floor. The checked component bound \(1.5\)
+gives \(z_2\le9\), \(|A|\le9\), \(|B|\le13\). The table sums lie
+between zero and \(1.7\) after scaling. Thus the two weight errors
+and the three floors cost at most \((2(9+13)+3)/Q<100/Q\).
+
+For a closed error ball of radius \(\epsilon<0.01\) it suffices
+that the score exceed \(100+3Q\epsilon\). Indeed the center then
+has \(G>0\). Completing the square gives
+\(G=c_0-\rip{D_0(v-v_*)}{v-v_*}\), with largest eigenvalue of
+\(D_0\) at most \(1.701\) and
+\[
+ c_0=\alpha R^2+\beta r^2-\frac{\alpha\beta}{\alpha+\beta}
+ \le0.851 .
+\]
+Here we used the table sum bound and its error. The gradient norm
+at the center is at most \(2\sqrt{1.701\cdot0.851}\). The decrease
+on the error ball is at most this number times \(\epsilon\) plus
+\(1.701\epsilon^2\), less than \(3\epsilon\) for \(\epsilon>0\).
+This justifies the acceptance test for \eqref{eq:direct}
+and~\eqref{eq:auxbudget}.
+
+\heading{Integer ranges}
+The scalar series, rational bounds, curvature bounds and sphere
+subdivision use Python integers. The default geometric arrays use
+signed 64-bit integers. Arguments and powers have components below
+\(1.001P_0\) in absolute value at integer scale, so the two products
+in a complex multiplication together cost less than
+\(2.01\cdot10^{18}\). Polynomial accumulators are bounded by
+\(3Q\cdot1.001P_0\), and the matrix product by \(16Q^2\).
+A squared distance between two parameter pairs is at most \(8P_0^2\).
+With physical components bounded by \(1.5Q\), the companion numerator
+is bounded by \(4.5Q\), the numerator of the projected square by
+\(27Q^2\), and the weighted score numerator by \(20Q^2\).
+For the last bound use the individual weight bounds \(1.1\) in
+\texttt{supports}, \(|\alpha+\beta-1|\le1\) for the stored weights
+and \(z_2\le9\). The variance charge is safe as well. Indeed
+\(\sigma\le1\), the auxiliary degree is at most \(61\), the sum of
+rounded coefficient moduli is below four, and \(\Delta\le2\).
+Thus \(QE_g\), even with upward rounding, is below \(10^{12}\).
+All are below \(2^{63}-1\). An alternative evaluation uses Python
+integers for the geometric arrays as well.
+
+\section{The boundary comparisons and conclusion}\label{sec:finish}
+
+\begin{test}\label{test:boundary}
+Every mesh prism passes the direct test. Every primary prism passes
+either the direct test or the translated auxiliary test, with the
+error allowances of Section~\ref{sec:boundary}.
+\end{test}
+\begin{proof}
+The routines \texttt{base} and \texttt{primary} perform the
+comparisons below. A surplus is the minimum integer score minus
+\(100+3Q\epsilon\), with each contribution to \(Q\epsilon\)
+rounded up. The last three rows count primary prisms. Each of these
+is checked against \(2516\) auxiliary intervals in all three rotations.
+\begin{center}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Family & Prisms & Minimum surplus\\
+\midrule
+Mesh & \(14\times6\,708\) & \(3\,356\)\\
+Primary, direct & \(22\,080\) & \(9\,168\)\\
+First auxiliary & \(649\) & \(7\,318\)\\
+Second auxiliary & \(231\) & \(38\,629\)\\
+Third auxiliary & \(96\) & \(77\,799\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Our runs in both integer modes gave these minima and accounted
+for all \(23\,056\) primary prisms.
+
+For example, on the first mesh strip take the lower left, upper
+left and upper right vertices and the angular interval from
+\(\xi_{6400}^{3881}\) to \(\xi_{6400}^{3882}\). The selected center
+is \(+e_2\) and the angle is \(5370/4096\). In vertex order the
+pairs of scores are
+\[
+ (28378,27757),\quad (5268,4884),\quad (67283,68377).
+\]
+The bound on \(QS_{6400}\) is \(276\). The resulting surplus is
+\[
+ 4884-100-3(200+276)=3356.\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:eight}]
+Let \(u\) and \(M\) be as in Section~\ref{sec:max}.
+Lemma~\ref{lem:graph} excludes maxima in \(L\setminus(X\cup K)\).
+Small complex line discs exclude the interior of \(X\).
+On \(\partial X\setminus K\) a positive derivative in
+Section~\ref{sec:sphere} gives an interior point of \(L\).
+Every remaining point is, up to the indicated symmetries, an interior
+value of a disc from Lemma~\ref{lem:hit}. Its direct boundary arcs
+lie in \(L\) by Finite test~\ref{test:boundary}. The other boundary
+values are interior values of auxiliary discs with boundary in \(L\).
+The maximum principle first on those auxiliary discs and then on the
+original disc gives \(u<M\) at the point. The symmetry maps transport
+the discs back to the original frame before applying this argument.
+
+It follows that \(\max_L u=\max_K u\). In particular
+\[
+ \max_X|P|^2\le\max_K|P|^2+\varepsilon(1+r)^2 .
+\]
+Letting \(\varepsilon\) decrease to zero gives \(X\subseteq\widehat K\).
+The slice argument in Section~\ref{sec:max} gives
+\eqref{eq:tube} in every stated dimension.
+\end{proof}
+
+\heading{Scope of the computation}
+Part~I is analytic. Its script checks are illustrative.
+Part~II uses \texttt{verify.py} for the disc coefficients, scalar
+bounds and Finite tests~\ref{test:sphere}, \ref{test:inverse}
+and~\ref{test:boundary}. The interpolation, fixed point and
+maximum principle arguments are analytic.
+
+\begingroup\small
+\heading{Author contributions and use of AI}
+Peiwei Wu and Qian Peng conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+\par\endgroup
+
+\begin{thebibliography}{9}
+\small
+\setlength{\itemsep}{2pt}
+\bibitem{BF}
+U.~Backlund and A.~F\"allstr\"om,
+\doi{10.4064/cm-70-1-7-11}{\emph{The polynomial hull of unions of
+convex sets in \(\C^n\)}}, Colloq. Math. \textbf{70} (1996), no.~1, 7--11.
+
+\bibitem{G}
+S.~Gorai, \doi{10.1007/978-981-15-0422-8_14}{\emph{Some observations
+concerning polynomial convexity}}, in \emph{Mathematical Analysis
+and Applications in Modeling}, Springer Proc. Math. Stat. \textbf{302},
+Springer, Singapore, 2020, 151--161.
+\href{https://arxiv.org/abs/1909.04094}{Preprint, arXiv:1909.04094}
+(2019), Theorem~1.4 and \S3.
+
+\bibitem{K}
+E.~Kallin, \doi{10.1007/978-3-642-48016-4_26}{\emph{Polynomial
+convexity: The three spheres problem}}, in \emph{Proceedings of the
+Conference on Complex Analysis} (Minneapolis, 1964), Springer,
+Berlin, 1965, 301--304.
+
+\bibitem{M}
+C.~Mueller, \doi{10.1090/conm/137/1190995}{\emph{On the polynomial
+hull of two balls}}, in \emph{The Madison Symposium on Complex Analysis}
+(Madison, WI, 1991), Contemp. Math. \textbf{137}, Amer. Math. Soc.,
+Providence, RI, 1992, 343--350.
+
+\bibitem{N}
+S.~Yu.~Nemirovski, \doi{10.1070/RM2008v063n02ABEH004518}{\emph{Finite
+unions of balls in \(\C^n\) are rationally convex}}, Russian Math.
+Surveys \textbf{63} (2008), no.~2, 381--382.
+
+\bibitem{S}
+E.~L.~Stout, \doi{10.1007/978-0-8176-4538-0}{\emph{Polynomial
+Convexity}}, Progress in Mathematics \textbf{261}, Birkh\"auser Boston,
+Boston, MA, 2007.
+
+\bibitem{V}
+A.~G.~Vitushkin, \doi{10.1070/RM2002v057n01ABEH000494}{\emph{Half a
+century as one day}}, Russian Math. Surveys \textbf{57} (2002),
+no.~1, 199--220.
+
+\bibitem{WP}
+P.~Wu and Q.~Peng, \emph{Disjoint Euclidean balls whose polynomial
+hull gains interior}, manuscript dated December 26, 2026,
+Zenodo, \doi{10.5281/zenodo.25665317}{doi:10.5281/zenodo.25665317}.
+\end{thebibliography}
+\end{document}
